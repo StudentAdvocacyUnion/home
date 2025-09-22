@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Advocacy Union (SAU)</title>
+  <style>
+    :root{
+      /* GOV-leaning, high-contrast palette you can tweak */
+      --brand-dk:#0b3d91;      /* deep blue */
+      --brand:#1a5fb4;         /* primary blue */
+      --brand-accent:#4677c7;  /* hover blue */
+      --accent:#d72d2d;        /* alert red */
+      --accent-ink:#8b1f1f;
+      --ink:#0b2239;           /* near-black */
+      --muted:#6b7280;         /* gray */
+      --bg:#ffffff;
+      --bg-soft:#f6f7fb;
+      --line:#e5e7eb;
+      --focus:#ffbf47;         /* focus yellow */
+      --success:#17653f;
+      --shadow:0 1px 2px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.06);
+      --radius:14px;
+      --radius-sm:10px;
+      --radius-lg:20px;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%;height:auto}
+    .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:20px}
+
+    /* Skip link for a11y */
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:8px;top:8px;width:auto;height:auto;z-index:10000;background:#fff;border:3px solid var(--focus);padding:8px 12px;border-radius:10px}
+
+    /* Top identifier banner */
+    .identifier{background:var(--brand-dk);color:#fff}
+    .identifier .inner{display:flex;gap:16px;align-items:center;padding:10px 0}
+    .flag{width:20px;height:14px;display:inline-block;background:conic-gradient(from 90deg, #b22234 0 50%, #fff 0 100%);border:1px solid rgba(255,255,255,.5);border-radius:3px}
+    .identifier small{opacity:.9}
+
+    /* Header */
+    header{background:#ffffff;box-shadow:var(--shadow);position:sticky;top:0;z-index:999}
+    .masthead{display:flex;align-items:center;gap:20px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:700;box-shadow:inset 0 0 0 3px rgba(255,255,255,.4)}
+    .brand{display:flex;flex-direction:column}
+    .brand h1{font-size:20px;line-height:1.1;margin:0}
+    .brand span{font-size:12px;color:var(--muted)}
+
+    .nav-wrap{display:flex;gap:16px;align-items:center;margin-left:auto}
+    nav.primary{display:flex;gap:12px;align-items:center}
+    nav.primary a{padding:8px 12px;border-radius:8px;color:var(--ink);font-weight:600}
+    nav.primary a[aria-current="page"], nav.primary a:hover{background:var(--bg-soft)}
+
+    .search{position:relative}
+    .search input{border:1px solid var(--line);padding:8px 12px;border-radius:10px;min-width:220px}
+    .search button{position:absolute;right:2px;top:2px;bottom:2px;border:0;background:var(--brand);color:#fff;padding:0 10px;border-radius:8px;cursor:pointer}
+
+    .menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px}
+
+    /* Alert bar */
+    .alert{background:linear-gradient(0deg,#fff, #fff), repeating-linear-gradient(45deg, rgba(0,0,0,.03) 0 8px, rgba(0,0,0,0) 8px 16px);border-top:3px solid var(--accent);border-bottom:1px solid var(--line)}
+    .alert .inner{display:flex;gap:12px;align-items:baseline;padding:12px 0}
+    .alert strong{color:var(--accent-ink)}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg, rgba(26,95,180,.12), rgba(26,95,180,0));padding:32px 0 28px;border-bottom:1px solid var(--line)}
+    .hero .panel{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    .badge{display:inline-block;background:#0b3d9114;border:1px solid var(--brand);color:var(--brand-dk);padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.02em}
+    .hero h2{margin:.5rem 0 0;font-size:34px;line-height:1.15}
+    .hero p{margin:12px 0 18px;color:var(--muted)}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-weight:700}
+    .btn.primary{background:var(--brand);color:#fff;border-color:transparent}
+    .btn.primary:hover{background:var(--brand-accent)}
+
+    /* Layout */
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:28px 0}
+    aside{position:sticky;top:94px;align-self:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h3{margin:0;padding:16px 16px 0}
+    .card .body{padding:16px}
+
+    .side-nav a{display:block;padding:10px 12px;border-left:3px solid transparent;color:var(--ink)}
+    .side-nav a[aria-current="page"], .side-nav a:hover{background:var(--bg-soft);border-left-color:var(--brand)}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .span-4{grid-column:span 4}
+
+    .tile{border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;background:#fff;box-shadow:var(--shadow)}
+    .tile h4{margin:0 0 6px;font-size:18px}
+    .kicker{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+    /* Footer */
+    footer{border-top:1px solid var(--line);background:#0b1320;color:#d1d5db;margin-top:20px}
+    footer a{color:#e5e7eb}
+    .footer-top{padding:28px 0}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .footer-top h5{margin:0 0 10px;color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:14px 0;color:#9ca3af}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero .panel{grid-template-columns:1fr}
+      .layout{grid-template-columns:1fr}
+      aside{position:static}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .nav-wrap{display:none}
+      .menu-btn{display:inline-block;margin-left:auto}
+      header.open .nav-wrap{display:flex;flex-direction:column;align-items:flex-start;padding:12px 0}
+      header.open nav.primary{flex-wrap:wrap}
+    }
+    @media (max-width: 560px){
+      .footer-grid{grid-template-columns:1fr}
+      .span-4{grid-column:span 12}
+      .search input{min-width:0;width:100%}
+    }
+
+    /* Focus outlines */
+    :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Identifier banner like USWDS.gov header strip -->
+  <div class="identifier" role="region" aria-label="Organization identifier">
+    <div class="container inner">
+      <span class="flag" aria-hidden="true"></span>
+      <div>
+        <strong>Student Advocacy Union (SAU)</strong>
+        <small> • A 501(c)(3) nonprofit serving students</small>
+      </div>
+    </div>
+  </div>
+
+  <header id="site-header">
+    <div class="container masthead" role="banner">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">SAU</div>
+        <div class="brand">
+          <h1>Student Advocacy Union</h1>
+          <span>Official site • Community advocacy & programs</span>
+        </div>
+      </div>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="primary-nav" id="menuBtn">Menu</button>
+
+      <div class="nav-wrap" id="primary-nav">
+        <nav class="primary" aria-label="Primary navigation">
+          <a href="#" aria-current="page">Home</a>
+          <a href="#programs">Programs</a>
+          <a href="#resources">Resources</a>
+          <a href="#news">News</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <form class="search" role="search" aria-label="Site search" onsubmit="event.preventDefault(); alert('Search coming soon');">
+          <input type="search" placeholder="Search SAU" aria-label="Search" />
+          <button type="submit" aria-label="Submit search">Go</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Site-wide alert bar -->
+  <div class="alert" role="region" aria-label="Site announcement">
+    <div class="container inner">
+      <strong>Announcement:</strong>
+      <span>Union Rep Training 2025 registration is now open. <a href="#" aria-label="Register for Union Rep Training">Register here</a>.</span>
+    </div>
+  </div>
+
+  <!-- Hero banner -->
+  <section class="hero" role="region" aria-label="Featured">
+    <div class="container panel">
+      <div>
+        <span class="badge">Official SAU Information</span>
+        <h2>From the classroom to the boardroom —
+          empowering students to lead change.</h2>
+        <p>SAU coordinates student advocacy, leadership training, and school site engagement across Rowland Unified and partner communities.</p>
+        <div class="cta">
+          <a class="btn primary" href="#programs">Explore Programs</a>
+          <a class="btn" href="#resources">Get Resources</a>
+        </div>
+      </div>
+      <div>
+        <div class="card" aria-label="Quick contacts">
+          <h3 class="sr-only" style="position:absolute;left:-9999px">Quick Links</h3>
+          <div class="body">
+            <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:12px">
+              <a class="tile" href="#forms">
+                <div class="kicker">Forms</div>
+                <h4>Submit a Purchase Request</h4>
+                <p class="muted">ASO support • 3–5 min</p>
+              </a>
+              <a class="tile" href="#union-reps">
+                <div class="kicker">Union Reps</div>
+                <h4>Rep Manual & Training</h4>
+                <p class="muted">Guides • Events</p>
+              </a>
+              <a class="tile" href="#dues">
+                <div class="kicker">Dues</div>
+                <h4>Pay Board Dues</h4>
+                <p class="muted">Online payment link</p>
+              </a>
+              <a class="tile" href="#data-archive">
+                <div class="kicker">Records</div>
+                <h4>Data Archive</h4>
+                <p class="muted">Public documents</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="container">
+    <div class="layout">
+      <aside aria-label="Section navigation">
+        <nav class="card side-nav" aria-label="On this page">
+          <h3>On this page</h3>
+          <div class="body">
+            <a href="#programs" aria-current="page">Programs</a>
+            <a href="#resources">Resources</a>
+            <a href="#news">News</a>
+            <a href="#about">About SAU</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+
+        <div class="card" style="margin-top:16px" aria-label="Key dates">
+          <h3>Key Dates</h3>
+          <div class="body">
+            <ul>
+              <li><strong>Oct 12:</strong> Union Rep orientation</li>
+              <li><strong>Nov 03:</strong> Charter renewal clinic</li>
+              <li><strong>Dec 14:</strong> Winter community forum</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <!-- Programs -->
+        <section id="programs" class="card" aria-labelledby="programs-h">
+          <h3 id="programs-h">Programs</h3>
+          <div class="body">
+            <div class="grid">
+              <article class="tile span-4">
+                <div class="kicker">Leadership</div>
+                <h4>Union Representative Training</h4>
+                <p>Prepare student leaders to advocate at schools and district committees.</p>
+                <a href="#">Learn more</a>
+              </article>
+              <article class="tile span-4">
+                <div class="kicker">Support</div>
+                <h4>Student Treasury & Funding (STFP)</h4>
+                <p>Mini‑grants and fiscal help for student organizations.</p>
+                <a href="#">Apply</a>
+              </article>
+              <article class="tile span-4">
+                <div class="kicker">Incubation</div>
+                <h4>IgniteHer</h4>
+                <p>Fiscal incubation for student‑led initiatives.</p>
+                <a href="#">Partner</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources" class="card" style="margin-top:16px" aria-labelledby="resources-h">
+          <h3 id="resources-h">Resources</h3>
+          <div class="body">
+            <ul>
+              <li><a href="#">ASO Renewal Form</a></li>
+              <li><a href="#">Purchase Request</a></li>
+              <li><a href="#">Union Rep Manual (PDF)</a></li>
+              <li><a href="#">SAU ID Lookup</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- News -->
+        <section id="news" class="card" style="margin-top:16px" aria-labelledby="news-h">
+          <h3 id="news-h">News</h3>
+          <div class="body">
+            <article class="tile">
+              <div class="kicker">Update</div>
+              <h4>SAU approved for Google for Nonprofits</h4>
+              <p>We’re migrating services to better support email, storage, and collaboration.</p>
+              <a href="#">Read more</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="card" style="margin-top:16px" aria-labelledby="about-h">
+          <h3 id="about-h">About SAU</h3>
+          <div class="body">
+            <p>SAU is a student‑led nonprofit focused on civic education, leadership development, and equitable school governance. We partner with students, families, and educators to make schools work better for everyone.</p>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="card" style="margin-top:16px" aria-labelledby="contact-h">
+          <h3 id="contact-h">Contact</h3>
+          <div class="body">
+            <p><strong>Email:</strong> <a href="mailto:info@studentadvocacyunion.org">info@studentadvocacyunion.org</a></p>
+            <p><strong>Mailing:</strong> PO Box 123, Rowland Heights, CA</p>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div>
+          <h5>Student Advocacy Union</h5>
+          <p>Nonpartisan, student‑led. Serving our community with training, resources, and advocacy.</p>
+        </div>
+        <div>
+          <h5>Programs</h5>
+          <ul>
+            <li><a href="#">Union Rep Training</a></li>
+            <li><a href="#">STFP</a></li>
+            <li><a href="#">IgniteHer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Forms</a></li>
+            <li><a href="#">Policies</a></li>
+            <li><a href="#">Data Archive</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="mailto:info@studentadvocacyunion.org">Email</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© <span id="year"></span> Student Advocacy Union • All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const header = document.getElementById('site-header');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn?.addEventListener('click',()=>{
+      const open = header.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
